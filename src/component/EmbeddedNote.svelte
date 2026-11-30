@@ -182,6 +182,13 @@
     .embedded-note-content {
         min-height: 24px;
 
+        /* Rendered notes have no positioned ancestor of their own. Plugins that
+           position UI with position: absolute (e.g. the Tasks filter icon) would
+           otherwise use .workspace-leaf-content as their containing block, which
+           sits outside the scrolling .view-content, so that UI stays pinned to
+           the pane instead of scrolling with the note. */
+        position: relative;
+
         /* Match the daily-note editors, which center their body text at the
            readable line width (var(--file-line-width)). */
         max-width: var(--file-line-width);
